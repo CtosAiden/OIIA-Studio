@@ -7,6 +7,11 @@ OIIA 旋转猫合成器 V10  |  离线版源码
 运行源码              py -3 tools/serve.py       python3 tools/serve.py
 构建独立离线版        py -3 tools/build.py       python3 tools/build.py
 
+GitHub Pages 网页版
+  本项目会通过 GitHub Actions 将 src 目录发布到
+  https://ctosaiden.github.io/OIIA-Studio/。推送到 main 分支后会自动部署，
+  也可在 GitHub 仓库的 Actions 页面手动运行「Deploy to GitHub Pages」。
+
 运行源码会启动仅本机可访问的服务。浏览器中刷新即可查看修改，按 Ctrl+C 停止服务。
 构建后可双击生成的 OIIA.html。请在 src 目录内修改代码，重新构建会覆盖 OIIA.html。
 如果要部署多文件版，请将整个 src 目录的内容按原结构放到静态网站根目录。
