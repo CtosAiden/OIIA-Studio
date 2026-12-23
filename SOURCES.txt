@@ -25,6 +25,8 @@ OIIA 离线版 · 资源来源与许可
 示例曲
   Mutopia Project，Menuet in G，Allen Garvin
   https://www.mutopiaproject.org/ftp/BachJS/BWVAnh114/anna-magdalena-04/anna-magdalena-04.mid
+  Never Gonna Give You Up，Rick Astley，MIDI 示例文件（src/never-gonna-give-you-up.mid）
+  歌曲版权归原权利人所有，此处仅作技术演示素材
 
 画面
   猫的照片由用户提供。舞台唱片背景为项目制作素材。

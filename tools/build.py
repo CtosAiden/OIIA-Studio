@@ -33,7 +33,7 @@ def build():
     if '</script' in worker.lower():
         raise ValueError('Worker source has an unexpected end tag')
     resources = '<script id="workerSource" type="text/plain">\n'+worker+'\n</script>\n'
-    files = ['demo.mid','mask.onnx','ort-wasm-simd.wasm']+[p.name for p in sorted(SRC.glob('*.wav'))]
+    files = ['demo.mid','never-gonna-give-you-up.mid','mask.onnx','ort-wasm-simd.wasm']+[p.name for p in sorted(SRC.glob('*.wav'))]
     resources += ''.join('<script type="application/octet-stream" id="data-'+n+'">'+encoded(n)+'</script>\n' for n in files)
     resources += script((ROOT/'tools'/'portable.js').read_text(encoding='utf-8'))
     resources += '<template id="offlineCredits">'+''.join('<details><summary>'+n+'</summary><pre style="white-space:pre-wrap">'+html.escape(read(n))+'</pre></details>' for n in ['Midi-License.txt','Spleeter-license.txt','ORT-license.txt'])+'</template>'

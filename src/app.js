@@ -253,11 +253,16 @@ function load(p,title,kind){
  $('stage').style.setProperty('--beat',60/p.bpm+'s');scroller.scrollLeft=0;update()
  if(dialog.open)dialog.close()
 }
-async function demo(){
+const demos={
+ 'demo.mid':{title:'G大调小步舞曲',kind:'示例'},
+ 'never-gonna-give-you-up.mid':{title:'Never Gonna Give You Up',kind:'示例'}
+}
+async function demo(name='demo.mid'){
  const n=++token
+ const item=demos[name]||demos['demo.mid']
  try{
-  let [buf]=await Promise.all([asset('demo.mid'),ready]);let p=parseMidi(buf);chooseTrack(p,p.auto)
-  if(n===token)load(p,'G大调小步舞曲','示例')
+  let [buf]=await Promise.all([asset(name),ready]);let p=parseMidi(buf);chooseTrack(p,p.auto)
+  if(n===token)load(p,item.title,item.kind)
  }catch(e){if(n===token)error(e)}
 }
 demo()
@@ -313,8 +318,8 @@ async function ingest(f){
  }catch(e){if(n===token)error(e instanceof DOMException||e instanceof RangeError?new Error('无法读取文件，请使用有效的 MIDI、MP3 或 WAV 文件。'):e)}
 }
 $('import').onclick=()=>{
- modal('导入音乐','<button class="uploadbox" id="browse">'+icon('upload')+'选择文件或拖放到这里<small>OIIA 工程 JSON、MIDI、MP3、WAV、M4A、FLAC、OGG</small></button><p>音频演唱方式</p><select class="formselect" id="importMode"><option value="vocal">逐字演唱 · 跟随原唱选字与转音</option><option value="isolated">人声干轨 · 直接识别清唱</option><option value="instrument">按音符 · 适合纯音乐</option></select><p>逐字演唱会先在本机分离主唱，模型和运行文件已随离线版打包，无需联网。也可直接打开逐字工程或 MIDI。</p><small>仅在本机处理 · 最长 10 分钟 · 最大 100 MB</small><button class="wide" style="margin-top:20px" id="demo">载入示例曲 · G 大调小步舞曲</button>')
- $('browse').onclick=()=>$('file').click();$('demo').onclick=demo
+ modal('导入音乐','<button class="uploadbox" id="browse">'+icon('upload')+'选择文件或拖放到这里<small>OIIA 工程 JSON、MIDI、MP3、WAV、M4A、FLAC、OGG</small></button><p>音频演唱方式</p><select class="formselect" id="importMode"><option value="vocal">逐字演唱 · 跟随原唱选字与转音</option><option value="isolated">人声干轨 · 直接识别清唱</option><option value="instrument">按音符 · 适合纯音乐</option></select><p>逐字演唱会先在本机分离主唱，模型和运行文件已随离线版打包，无需联网。也可直接打开逐字工程或 MIDI。</p><small>仅在本机处理 · 最长 10 分钟 · 最大 100 MB</small><p>载入示例曲</p><select class="formselect" id="demoChoice">'+Object.entries(demos).map(([name,item])=>'<option value="'+name+'">'+item.title+'</option>').join('')+'</select><button class="wide primary" id="demo">载入示例曲</button>')
+ $('browse').onclick=()=>$('file').click();$('demo').onclick=()=>demo($('demoChoice').value)
 }
 $('file').onchange=e=>{let f=e.target.files[0];e.target.value='';if(f)ingest(f)}
 window.ondragover=e=>{e.preventDefault();if(!dialog.open)$('drop').hidden=false}
