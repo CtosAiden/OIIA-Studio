@@ -9,7 +9,8 @@ OIIA 旋转猫合成器 V10  |  离线版源码
 
 GitHub Pages 网页版
   本项目会通过 GitHub Actions 将 src 目录发布到
-  https://ctosaiden.github.io/OIIA-Studio/。推送到 main 分支后会自动部署，
+  https://ctosaiden.github.io/OIIA-Studio/
+  推送到 main 分支后会自动部署，
   也可在 GitHub 仓库的 Actions 页面手动运行「Deploy to GitHub Pages」。
 
 运行源码会启动仅本机可访问的服务。浏览器中刷新即可查看修改，按 Ctrl+C 停止服务。
