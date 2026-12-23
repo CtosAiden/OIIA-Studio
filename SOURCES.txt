@@ -1,0 +1,32 @@
+OIIA 离线版 · 资源来源与许可
+
+下列网址仅供查阅。应用运行时无需访问这些网站。
+
+人声分离
+  Deezer Spleeter 双轨人声模型（MIT，见 src/Spleeter-license.txt）
+  基于 sherpa-onnx 的 FP16 版本，调整为输出人声掩码。文件为 src/mask.onnx。
+  https://github.com/deezer/spleeter
+  https://github.com/k2-fsa/sherpa-onnx
+
+推理和 MIDI 解析
+  ONNX Runtime Web 1.17.3（MIT，见 src/ORT-license.txt）
+  https://github.com/microsoft/onnxruntime
+  @tonejs/midi（MIT，见 src/Midi-License.txt）
+  https://github.com/Tonejs/Midi
+
+声音素材
+  OIIA (short)，原采样与分音节片段
+  https://www.myinstants.com/en/instant/oiia-short-39478/
+  Salamander Grand Piano，Alexander Holm，CC BY 3.0，使用了裁剪片段
+  https://creativecommons.org/licenses/by/3.0/
+  钢琴和 CR78 鼓组采样来源
+  https://tonejs.github.io/audio/
+
+示例曲
+  Mutopia Project，Menuet in G，Allen Garvin
+  https://www.mutopiaproject.org/ftp/BachJS/BWVAnh114/anna-magdalena-04/anna-magdalena-04.mid
+
+画面
+  猫的照片由用户提供。舞台唱片背景为项目制作素材。
+
+不同资源各有其许可。公开发布或商用前，请核对具体素材和所导入作品的使用授权。

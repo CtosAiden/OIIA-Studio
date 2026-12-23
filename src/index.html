@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101013"><title>OIIA · 旋转猫合成器 · 离线版</title>
+<link rel="stylesheet" href="style.css?v=9"><link rel="icon" href="logo.svg"></head>
+<body>
+<header><div class="wrap nav">
+<div class="brand"><img src="logo.svg" alt=""><b>OIIA</b><span>旋转猫合成器 · 离线版</span></div>
+<div class="actions"><button id="help" class="text"><i data-i="help"></i><span>使用指南</span></button><button id="export"><i data-i="download"></i>导出<span>音频</span></button><button id="import" class="primary"><i data-i="upload"></i>导入<span>音乐</span></button></div>
+</div></header>
+<main class="wrap">
+<div class="top">
+<section id="stage" aria-label="猫咪预览">
+<div class="scene"><img class="record" src="record.webp" alt="" draggable="false"><div class="catShadow"></div><canvas id="performer" role="img" aria-label="站在黑胶唱片上的旋转猫" width="118" height="150"></canvas></div>
+<div class="level" aria-hidden="true"></div>
+<button id="full" title="放大预览" aria-label="放大预览"><i data-i="full"></i></button>
+<button id="stagePlay" aria-label="播放"><i data-i="play"></i></button>
+</section>
+<section class="panel mixer">
+<div class="between"><h2><i data-i="sliders"></i>混音台</h2><button class="text" id="reset"><i data-i="reset"></i>重置</button></div>
+<div class="between setting"><label for="voice">猫声音色</label>
+<div class="choices"><div class="selectbox"><canvas class="face" id="avatar" width="68" height="68" aria-hidden="true"></canvas><select id="voice"><option value="all">跟随原唱</option><option value="cycle">循环 OIIA</option><option value="o">圆润 O</option><option value="i">清亮 I</option><option value="a">响亮 A</option><option value="new">＋ 自定义采样</option></select><i data-i="down"></i></div>
+<button id="audition" title="试听猫声" aria-label="试听猫声"><i data-i="wave"></i></button></div></div>
+<div class="between setting"><label>猫声移调</label><div class="step"><button id="minus" aria-label="降半音"><i data-i="minus"></i></button><span><b id="transpose">0</b> 半音</span><button id="plus" aria-label="升半音"><i data-i="plus"></i></button></div></div>
+<div class="line"></div>
+<div class="control cat"><div class="between"><label for="catVol"><i data-i="cat"></i>猫声音量</label><output id="catValue">85%</output></div><input type="range" id="catVol" min="0" max="100" value="85"></div>
+<div class="control bg"><div class="between"><label for="bgVol"><i data-i="music"></i>伴奏音量</label><output id="bgValue">60%</output></div><input type="range" id="bgVol" min="0" max="100" value="60"></div>
+</section>
+</div>
+<section class="panel arranger">
+<div class="toolrow">
+<div class="song"><div class="cover"><i data-i="disc"></i></div><div class="meta"><div><h1 id="title">G大调小步舞曲</h1><span id="tag">示例</span></div><div class="details"><i data-i="tempo"></i><span id="bpm">140 BPM</span><em></em><span id="key">G 大调</span></div></div></div>
+<div class="transport">
+<button class="bare" title="回到开头" aria-label="回到开头" id="start"><i data-i="prev"></i></button>
+<button class="primary circle" id="play" title="播放 / 暂停（空格）" aria-label="播放"><i data-i="play"></i></button>
+<button class="bare" id="stop" title="停止" aria-label="停止"><i data-i="stop"></i></button>
+<button class="bare" id="loop" title="循环播放" aria-label="循环播放" aria-pressed="false"><i data-i="loop"></i></button>
+</div>
+<div class="time"><strong id="now">00:00</strong><span>/</span><span id="length">00:41</span></div>
+</div>
+<div class="tracks">
+<div class="labels"><div class="ruler"><button id="zoomout" aria-label="缩小时间轴" title="缩小时间轴"><i data-i="zoomout"></i></button><button id="zoomin" aria-label="放大时间轴" title="放大时间轴"><i data-i="zoomin"></i></button></div>
+<div class="track cat"><i data-i="cat"></i><span>猫声旋律</span><button id="catMute" aria-pressed="false" aria-label="猫声静音" title="猫声静音"><i data-i="volume"></i></button></div>
+<div class="track bg"><i data-i="music"></i><span>背景伴奏</span><button id="bgMute" aria-pressed="false" aria-label="伴奏静音" title="伴奏静音"><i data-i="volume"></i></button></div>
+</div>
+<div id="scroller"><div id="roll"><canvas id="canvas"></canvas><div id="cursor"></div></div></div>
+</div>
+<div class="editrow"><div class="src"><button class="text" id="source"><i data-i="tracks"></i><span id="sourcelabel">主旋律轨道</span><i data-i="down"></i></button></div><div id="singbar" hidden><button id="mode" class="text"></button><select id="articulation" aria-label="咬字力度" title="调节每个字的起音和收尾"><option value="soft">咬字 · 柔和</option><option value="clear" selected>咬字 · 清晰</option><option value="punch">咬字 · 强劲</option></select><button class="text" id="compare" aria-pressed="false" title="同一时间点切换原唱和猫声">对照原唱</button><button class="text" id="align">校准字数</button></div><button class="text" id="edit"><i data-i="edit"></i>编辑旋律</button></div>
+</section>
+</main>
+<dialog id="modal"><div class="between"><h2 id="modalTitle"></h2><button class="bare" aria-label="关闭" id="close"><i data-i="close"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div><div id="drop" hidden>松开以导入 MIDI 或音频</div>
+<input hidden type="file" id="file" accept=".json,.mid,.midi,.mp3,.wav,.m4a,.ogg,.flac,.aac,audio/*"><input hidden type="file" id="sample" accept="audio/*">
+<img hidden id="catSource" src="cat.webp" alt=""><script src="stage.js?v=9"></script><script src="Midi.js"></script><script src="engine.js?v=9"></script><script src="pronunciation.js?v=10"></script><script src="singing.js?v=9"></script><script src="app.js?v=10"></script>
+</body></html>
